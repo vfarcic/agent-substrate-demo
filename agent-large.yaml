@@ -6,8 +6,10 @@ workerSelector:
     workload: sandbox
 containers:
 - name: agent
-  image: ghcr.io/vfarcic/agent-substrate-demo@sha256:dae932b9f1368415c43db9abfbf4d2f87a8b9e81cfdc8053f2269903ed3f0e36 # v0.0.1
+  image: ghcr.io/vfarcic/agent-substrate-demo@sha256:96fef3eec28345687a31e7fb7da231b11f96b2827fb3ff1a2ab2023be18c1914 # v0.0.2
   env:
+  - name: OPENCODE_SERVER_PASSWORD
+    value: substrate-demo
   - name: OPENAI_API_KEY
     value: injected-by-the-egress-gateway
   - name: OPENCODE_CONFIG_CONTENT

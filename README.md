@@ -2,7 +2,7 @@
 
 Companion repo for the DevOps Toolkit video on [Agent Substrate](https://github.com/agent-substrate/substrate).
 
-- `Dockerfile`: the agent image, [opencode](https://opencode.ai) plus a tiny server that runs whatever command it's sent (Agent Substrate's `demos/sandbox` server, Apache-2.0, see `server/LICENSE`). Published as `ghcr.io/vfarcic/agent-substrate-demo:v0.0.1`.
+- `Dockerfile`: the agent image, [opencode](https://opencode.ai) running as a server (`opencode serve`) on port 80, so we connect to it from a laptop through `kubectl ate proxy` with `opencode --server`. Published as `ghcr.io/vfarcic/agent-substrate-demo:v0.0.2`.
 - `agent-small.yaml`, `agent-large.yaml`: actor templates, one sized for writing code, one for builds. Substrate requires images pinned by digest.
 - `egress-openai.yaml`: lets an agent reach OpenAI, with the API key injected by Substrate's egress gateway, so the agent never holds it. `egress-openai-alpine.yaml` adds Alpine's package mirror.
 - To use another provider, change the model in the templates' `OPENCODE_CONFIG_CONTENT`, the placeholder key's variable name, and the egress policy's host and header (for Anthropic: `api.anthropic.com`, header `x-api-key`, no prefix).
