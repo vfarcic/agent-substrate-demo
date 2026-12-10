@@ -6,5 +6,3 @@ rules:
       - header: Authorization
         prefix: "Bearer "
         credentialUri: ate-secret://k8s.io/default/llm/openai/token
-- https:
-    hostnames: ["models.dev"]

@@ -1,0 +1,11 @@
+rules:
+- https:
+    hostnames: ["api.openai.com"]
+    effects:
+      replaceHeaders:
+      - header: Authorization
+        prefix: "Bearer "
+        credentialUri: ate-secret://k8s.io/default/llm/openai/token
+- tls_passthrough:
+    hostnames: ["dl-cdn.alpinelinux.org"]
+    ports: {numbers: [443]}

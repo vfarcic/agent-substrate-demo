@@ -15,5 +15,6 @@ RUN apk add --no-cache bash ca-certificates curl git libgcc libstdc++ ripgrep \
     | tar -xz -C /usr/local/bin opencode \
     && opencode --version
 COPY --from=build /server /usr/local/bin/server
+WORKDIR /workspace
 ENV PORT=80
 ENTRYPOINT ["/usr/local/bin/server"]
