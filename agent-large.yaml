@@ -1,0 +1,34 @@
+metadata:
+  atespace: agents
+  name: agent-large
+workerSelector:
+  matchLabels:
+    workload: sandbox
+containers:
+- name: agent
+  image: ghcr.io/vfarcic/agent-substrate-demo@sha256:ef39566ee211f6ae96a3b2a441ec54c8152e0f0c773ab3615d1061fed70077ef # v0.0.1
+  env:
+  - name: OPENAI_API_KEY
+    value: injected-by-the-egress-gateway
+  - name: NODE_EXTRA_CA_CERTS
+    value: /run/ate/egress-trust-bundle/trust-bundle.pem
+  - name: SSL_CERT_FILE
+    value: /run/ate/egress-trust-bundle/trust-bundle.pem
+  volumeMounts:
+  - name: system-info
+    mountPath: /run/ate/egress-trust-bundle
+volumes:
+- name: system-info
+  systemInfo:
+    dataSources:
+    - trustBundle:
+        names:
+        - egress-mitm.ate.dev
+        - system-roots.ate.dev
+        path: trust-bundle.pem
+resources:
+  limits:
+    cpuMillicores: 2000
+    memoryBytes: 1610612736 # 1536Mi
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY
